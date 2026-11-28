@@ -26,7 +26,8 @@
     "LPStrategy (Uniswap V3 WETH/USDG 0.01% concentrated liquidity) is deployed and approved in the factory; it holds no funds yet.",
     "MorphoStrategy (Steakhouse USDG Morpho Vault V2) is deployed and approved in the factory; it holds no funds yet.",
     "StakingStrategy (wstETH) is deployed and approved in the factory; it stays inert until a WETH/wstETH pool with real liquidity exists on Robinhood Chain.",
-    "Contracts are not yet audited. Use small amounts."
+    "Contracts are not yet audited. Use small amounts.",
+    "v1 is RETIRED: all three v1 vaults had deposits paused and the ETH and USDG assets were disabled on the v1 factory on 2026-11-27. On 2026-11-29 every v1 strategy approval was revoked (Morpho tx 0x9f365f7004df8d252f5bc91f4da09617224d966871abc75c1f15bc2627affe65, LP tx 0x4a672a18992317d2c978dde7429980ba0628bd10b627356dba96d5df375cb1b1, Simple tx 0x259c36ec6974ca34ccad9ee537bde569f76a7842bf45fd263fed82744162285a, Staking tx 0x932c3a57dc36cb19f678d2aa4378520b7a80c50517508a849047fa60c9ae92cc). Owner withdrawals from v1 vaults are unaffected."
   ],
   "site": "https://quivervault.xyz",
   "transactions": {
@@ -150,40 +151,43 @@
     "morphoProposeTx": "0xd3f9320e8996c8f3d1a1f7989a88515aeec16d2a39be95630175315578e013da",
     "morphoStrategy": "0x9592C1C91c25341fa773b13BFe8E277dAD10624E",
     "sources": "contracts-v4/",
-    "status": "deployed 2026-11-26; strategy approvals proposed, executable after timelock; supersedes v3 before any v3 vault existed (v3 approvals never executed)",
+    "status": "deployed 2026-11-26; strategy approvals proposed, then cancelled on 2026-11-27 and never executed; supersedes v3 before any v3 vault existed (v3 approvals never executed)",
     "verification": "Sourcify exact match (creation + runtime) for factory, MorphoStrategy, LPStrategy; solc 0.8.39+commit.ce47f2c8, optimizer 200 runs, evmVersion shanghai"
   },
-  "verification": "Sourcify exact match (creation and runtime bytecode) for every contract below",
   "v5": {
+    "admin": "0x0d6fa82F4EAA4cfddaEeB5F8b3D66793Af5D621b",
+    "executor": "0x28D227EbA00F81821238c8383c14Dd1723346221",
     "factory": "0x3eaA350865b9502B89C9627b0aa57E20932D6222",
     "factoryTx": "0xd229c5082b0f69d2f228d03782098bcd7a6fe81c4c277d4752acd046bc115d25",
-    "morphoStrategy": "0x77F6a376e95Ba06BF6E93dfC320969231C2DFc07",
-    "morphoDeployTx": "0xb339281346bbb382315d4a1dce2c9b984eeb746905b62952e6a652777809c612",
-    "lpStrategy": "0xC3a21f62A56070bE8Ac42dF6565394192383073f",
     "lpDeployTx": "0xb4e8eefdc94993522067e31b03d4a74ee21ace0536f37bacefc904de43a24de3",
-    "admin": "0x0d6fa82F4EAA4cfddaEeB5F8b3D66793Af5D621b",
-    "executor": "0x28D227EbA00F81821238c8383c14Dd1723346221",
-    "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
-    "morphoProposeTx": "0x5734d84a24c918fdcf221ea7b8c5dba93968196ec772664b98ab1db97fe9d8cb",
-    "morphoEta": "1795874584",
-    "lpProposeTx": "0x2d837ec822dfa35145f75fc92e4279981b2725604d5920eb7559afe47c5f0f86",
     "lpEta": "1795874625",
-    "note": "v5: HeyResearch round-4 fixes (mint counted against window cap, 10-tick mint deviation, range must contain spot+TWAP, rolling window decay, cancelAdminProposal guard). Approvals proposed, executable after 2-day timelock."
+    "lpProposeTx": "0x2d837ec822dfa35145f75fc92e4279981b2725604d5920eb7559afe47c5f0f86",
+    "lpStrategy": "0xC3a21f62A56070bE8Ac42dF6565394192383073f",
+    "morphoDeployTx": "0xb339281346bbb382315d4a1dce2c9b984eeb746905b62952e6a652777809c612",
+    "morphoEta": "1795874584",
+    "morphoProposeTx": "0x5734d84a24c918fdcf221ea7b8c5dba93968196ec772664b98ab1db97fe9d8cb",
+    "morphoStrategy": "0x77F6a376e95Ba06BF6E93dfC320969231C2DFc07",
+    "note": "v5: HeyResearch round-4 fixes (mint counted against window cap, 10-tick mint deviation, range must contain spot+TWAP, rolling window decay, cancelAdminProposal guard). Approvals were proposed but cancelled on 2026-11-27 and never executed; superseded by v6.",
+    "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
   },
   "v6": {
-    "factory": "0xee7f6607aaBb3E62F1Eee7143Cc52AEC93472369",
-    "factoryTx": "0x3abd3d9af7e18b61e42b8f020f883cd4e9135d95e2ab2a379968e62bd3230b14",
-    "morphoStrategy": "0x8070A912be3E5ed7a92ee98739E1a223c07551A5",
-    "morphoDeployTx": "0xad5f401f3e1f38b357888b04303a747bc551f85d17fe51fa2c45a1489df32563",
-    "lpStrategy": "0x265F9cfF1fdf2Bf396e3e15Cc6bb3ac8cF09c8Cd",
-    "lpDeployTx": "0xf79beeed9be9ec1fe2f9565bca17a9a73c854ccca3b80b793b963b59677cc82c",
     "admin": "0x0d6fa82F4EAA4cfddaEeB5F8b3D66793Af5D621b",
     "executor": "0x28D227EbA00F81821238c8383c14Dd1723346221",
-    "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
-    "morphoProposeTx": "0x9c0ad0369cf9122590e0914837425f548a98f5f9948de1a0e12b3f8ad06d7b72",
-    "morphoEta": "1795894451",
-    "lpProposeTx": "0xd2dd58bbc61a755be45cab564358b9bf07cd4a3176f52b4be17940f5bb1d22d0",
+    "factory": "0xee7f6607aaBb3E62F1Eee7143Cc52AEC93472369",
+    "factoryTx": "0x3abd3d9af7e18b61e42b8f020f883cd4e9135d95e2ab2a379968e62bd3230b14",
+    "lpDeployTx": "0xf79beeed9be9ec1fe2f9565bca17a9a73c854ccca3b80b793b963b59677cc82c",
     "lpEta": "1795894467",
-    "note": "v6: HeyResearch round-5 fixes (mints get their own 100%-of-principal window budget separate from swaps; decay always re-anchors so a dust swap cannot plant a stale window start). Approvals proposed, executable after 2-day timelock."
-  }
+    "lpExecuteTx": "0x9fc06afa66582a239d6e69953144dcab6d16e93a59ac0730e0cfb3148f20f578",
+    "lpProposeTx": "0xd2dd58bbc61a755be45cab564358b9bf07cd4a3176f52b4be17940f5bb1d22d0",
+    "lpStrategy": "0x265F9cfF1fdf2Bf396e3e15Cc6bb3ac8cF09c8Cd",
+    "morphoDeployTx": "0xad5f401f3e1f38b357888b04303a747bc551f85d17fe51fa2c45a1489df32563",
+    "morphoEta": "1795894451",
+    "morphoExecuteTx": "0x9930e08360284d7e85aab2bccddac414eb20b7055a465cc4afbae08a18458ff5",
+    "morphoProposeTx": "0x9c0ad0369cf9122590e0914837425f548a98f5f9948de1a0e12b3f8ad06d7b72",
+    "morphoStrategy": "0x8070A912be3E5ed7a92ee98739E1a223c07551A5",
+    "note": "v6: HeyResearch round-5 fixes (mints get their own 100%-of-principal window budget separate from swaps; decay always re-anchors so a dust swap cannot plant a stale window start). Both strategy approvals were executed 2026-11-28 19:34 UTC after the 2-day timelock; v6 is the live version and the site points at this factory.",
+    "status": "live since 2026-11-28 19:34 UTC",
+    "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
+  },
+  "verification": "Sourcify exact match (creation and runtime bytecode) for every contract below"
 }
