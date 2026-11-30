@@ -34,6 +34,7 @@
     "minDeployEth": "0.0005",
     "minDeployUsdg": "0.5",
     "minSupplyUsdg": "0.5",
+    "maxDeployBps": 2000,
     "mintSlippageBps": 40,
     "planMaxAgeSeconds": 1800
   },

@@ -159,7 +159,11 @@ async function readVault(p, vaultAddr, strategies) {
       perStrategy[sName] = await v.deployedIn(sAddr, token);
     }
     // Deployable headroom under the profile cap: cap share of principal minus already deployed.
-    const capMax = (principal * BigInt(capBps)) / 10000n;
+    // Executor-side cap (policy.maxDeployBps) tightens the vault's own cap when lower:
+    // the agent never proposes deploying beyond it, even if the vault allows more.
+    const execCapBps = CFG.policy.maxDeployBps ? BigInt(CFG.policy.maxDeployBps) : 10000n;
+    const effCapBps = BigInt(capBps) < execCapBps ? BigInt(capBps) : execCapBps;
+    const capMax = (principal * effCapBps) / 10000n;
     const headroom = capMax > deployed ? capMax - deployed : 0n;
     const deployable = free < headroom ? free : headroom;
     assets[symFor(token)] = { token, principal, deployed, free, reserve, accrued, claimed, perStrategy, capMax, headroom, deployable };
