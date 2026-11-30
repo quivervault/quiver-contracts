@@ -1,8 +1,11 @@
 # Quiver Governance Design ($QUIV)
 
-Status: built and tested locally. NOT deployed. NOT wired to the live
-v6 factory. Deployment and wiring happen only on the maintainer's explicit
-per-transaction confirmation, step by step (see Wiring).
+Status: deployed on Robinhood Chain (QuivVotes
+0x319A60114e0c722e4917f41AFBBfd2209bE1fFb3, QuiverTimelock
+0xFFC65Add27C4cE6fF2e6a9543e9a5285042C86fb, QuiverGovernor
+0xf01B04278a392c8A5C1Fe048457DbF80f28e4dBB), bootstrapped. NOT wired
+to the live v6 factory: the factory admin remains the control wallet
+until the wiring steps below complete (see Wiring).
 
 Scope note: governance is for $QUIV only. Nothing in this package
 touches $PICKLE or the Pickle contracts.
