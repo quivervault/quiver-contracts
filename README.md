@@ -17,9 +17,9 @@ Current live version: **v6**, activated 2026-11-28 19:34 UTC. Sources in
 | QuiverVaultFactory | `0xee7f6607aaBb3E62F1Eee7143Cc52AEC93472369` | exact match |
 | MorphoStrategy (Morpho lending) | `0x8070A912be3E5ed7a92ee98739E1a223c07551A5` | exact match |
 | LPStrategy (Uniswap V3 liquidity) | `0x265F9cfF1fdf2Bf396e3e15Cc6bb3ac8cF09c8Cd` | exact match |
-| QuivVotes v2 ($QUIV governance staking) | `0xc2048463aaA1E3E082C22C95777ecAC527Ee1E7E` | deployed 2026-12-03 |
-| QuiverGovernor v2 ($QUIV governance) | `0x87Aa43Dafde2a11B1B661942a0A5aE1d2d6CF17f` | deployed 2026-12-03 |
-| QuiverTimelock v2 ($QUIV governance) | `0x2D86A8A24AC7cd1493C6a043F87617309b39AcAf` | deployed 2026-12-03 |
+| QuivVotes v4 ($QUIV governance staking) | `0x152F334ff9B3181fA6e23ee33769FeC3651adEa4` | deployed 2026-12-04 |
+| QuiverGovernor v4 ($QUIV governance) | `0xb37d3952a0A2a1411693586dB0037D9D92A77e94` | deployed 2026-12-04 |
+| QuiverTimelock v4 ($QUIV governance) | `0x868Ca264e53e7C418A16d47db68a465f6fCde0bB` | deployed 2026-12-04 |
 
 All v6 sources in this repository match the deployed bytecode
 byte-for-byte (Sourcify exact match, creation + runtime). Compiler:
@@ -39,12 +39,21 @@ cooldown, snapshot at voting start, a queue deadline, a guardian
 with veto and pause, and floors on every parameter setter. HEY
 Research Lab read v2 on 2026-12-03, confirmed the v1 attack no
 longer works, and asked for three more changes before wiring.
-Governance v3 in `contracts-gov3/` (deployed 2026-12-03) implements
+Governance v3 in `contracts-gov3/` (deployed 2026-12-03) implemented
 them: propose requires at least 2x quorum staked, voting stays open
 during a pause, pauses expire after 7 days and also block queued
 timelock execution, the guardian cannot veto its own replacement,
-and the quorum and snapshot-delay setters have ceilings. v2 is
-superseded and must not be wired; v3 is the current package.
+and the quorum and snapshot-delay setters have ceilings. HEY
+Research Lab read v3 on 2026-12-04, confirmed those fixes hold, and
+found the veto exemption itself could be turned into a shield: any
+proposer could add a no-op `setGuardian` call and make the proposal
+unvetoable. Governance v4 in `contracts-gov4/` (deployed
+2026-12-04) removes the exemption (the guardian is now a 2-of-3
+multisig), counts only other accounts' stake toward the 2x gate,
+adds a 7-day pause cooldown so pauses cannot be chained, keeps the
+weight snapshot inside the voting window, and requires the
+timelock proposer to be a contract. v2 and v3 are superseded and
+must not be wired; v4 is the current package.
 
 Earlier versions (v1 to v5) remain deployed but are retired: the v1
 factory had deposits paused and assets disabled on 2026-11-27, and all
@@ -79,16 +88,17 @@ history: `deployments/robinhood-chain.json`.
   review by HEY Research Lab (advisory GHSA-mgpc-wcqx-fc7x); every
   finding was fixed and re-tested on-chain. An independent review is
   not a formal audit. Use small amounts.
-- $QUIV governance v3 contracts (QuivVotes, QuiverGovernor,
+- $QUIV governance v4 contracts (QuivVotes, QuiverGovernor,
   QuiverTimelock) are deployed and bootstrapped, with sources in
-  `contracts-gov3/` and tests in `test-gov3/`. They are not wired
+  `contracts-gov4/` and tests in `test-gov4/`. They are not wired
   yet: the factory admin is still the control wallet until at
-  least 80M QUIV is staked (2x quorum, required before any
-  proposal can open) and the first governance proposal completes
-  the handover. The v1 governance package in `contracts-gov/` was
-  reviewed by HEY Research Lab and is superseded; the v2 package
-  in `contracts-gov2/` was read by HEY Research Lab and is also
-  superseded. Do not wire either.
+  least 80M QUIV is staked by non-proposers (2x quorum, required
+  before any proposal can open) and the first governance proposal
+  completes the handover. The v1 governance package in
+  `contracts-gov/` was reviewed by HEY Research Lab and is
+  superseded; the v2 package in `contracts-gov2/` and the v3
+  package in `contracts-gov3/` were read by HEY Research Lab and
+  are also superseded. Do not wire any of them.
 - Only ETH and USDG deposits are enabled on the v6 factory. The QUIV
   token is not yet enabled as a deposit asset.
 - Target APRs are variable and derive from Morpho lending rates and
@@ -101,9 +111,11 @@ history: `deployments/robinhood-chain.json`.
 - `docs/ARCHITECTURE.md` - roles, flows, and the trust model
 - `deployments/` - deployed addresses and transactions per network
 - `test-v6/` - functional tests of the v6 vault loop on a local EVM
-- `contracts-gov3/` - current $QUIV governance sources; `test-gov3/` -
-  their test suites; `contracts-gov3/DESIGN.md` - the v3 design and
+- `contracts-gov4/` - current $QUIV governance sources; `test-gov4/` -
+  their test suites; `contracts-gov4/DESIGN.md` - the v4 design and
   wiring plan
+- `contracts-gov3/` - superseded v3 governance sources (do not wire);
+  `test-gov3/` - their test suites
 - `contracts-gov2/` - superseded v2 governance sources (do not wire);
   `test-gov2/` - their test suites
 - `contracts-gov/` - superseded v1 governance sources (do not wire);
