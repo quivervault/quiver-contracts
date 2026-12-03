@@ -191,7 +191,19 @@
  },
  "verification": "Sourcify exact match (creation and runtime bytecode) for every contract below",
  "governance": {
-  "status": "v2 deployed 2026-12-03, bootstrapped, NOT wired (factory admin is still the control wallet)",
+  "status": "v3 deployed 2026-12-03, bootstrapped, NOT wired (factory admin is still the control wallet)",
+  "v3": {
+   "QuivVotes": "0x7Aab1177f7C64f92F87ad173dD5Fb2837cC24202",
+   "QuiverTimelock": "0x61b0Da33a00d26Eabb0CA2516502601cefdF6303",
+   "QuiverGovernor": "0x84251b5839950381B2E4d6220B3A088bB2069ae8",
+   "guardian": "0xf4D3D1958D17E443140996858Af14ab623b1E70D",
+   "transactions": {
+    "deployQuivVotes": "0x87e3eb82d8775bfd065720d1e66751dc43acf1be68a519b766cafb97facde8ac",
+    "deployQuiverTimelock": "0x27d5acfb0e9d16e52f84022dc523829d626b2f791c31ea5be47ebc34673eaa68",
+    "deployQuiverGovernor": "0x95d75548a0be1f563fe75bf0601a505ce015b3d6e7c65b9cb4ec6a3342f31d44",
+    "bootstrap": "0xdd9387d55b6fd6e54aa2e27adbee2e977413e156b3c6b6eeea975d4e7dff1dfa"
+   }
+  },
   "v2": {
    "QuivVotes": "0xc2048463aaA1E3E082C22C95777ecAC527Ee1E7E",
    "QuiverTimelock": "0x2D86A8A24AC7cd1493C6a043F87617309b39AcAf",
@@ -202,7 +214,8 @@
     "deployQuiverTimelock": "0xd59cafeb89476b28a975744f63f57de7acde23d96cbfbc23a200469ab447312c",
     "deployQuiverGovernor": "0xa0887be8b64221e3a6cdaaf072b27f618400da4c6be03319d62afda097c44029",
     "bootstrap": "0x9c930c82683f47134901e496c807d51716f034cb342a83911b001329a51ce1f1"
-   }
+   },
+   "status": "SUPERSEDED, do not wire (HEY Research Lab read 2026-12-03: v1 attack dead, but three changes requested before wiring; implemented in v3)"
   },
   "v1": {
    "status": "SUPERSEDED, do not wire (HEY Research Lab review 2026-12-03: serious issue, vote weight from stake one block before proposal + instant withdrawal)",
