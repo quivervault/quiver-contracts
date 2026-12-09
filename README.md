@@ -5,7 +5,7 @@ depositor; only the vault owner can withdraw principal or claim yield.
 Yield is credited **only** against real tokens funded into the vault's
 yield reserve — never minted from thin air.
 
-Live site: https://quivervault.xyz · X: [@quivervaultHQ](https://x.com/quivervaultHQ)
+Live site: https://quivervault.xyz · X: [@quivervaultHQ](https://x.com/quivervaultHQ) · $QUIV on [Virtuals](https://app.virtuals.io/virtuals/147487)
 
 ## Deployed contracts (Robinhood Chain, chain 4663)
 
@@ -20,6 +20,7 @@ Current live version: **v6**, activated 2026-11-28 19:34 UTC. Sources in
 | QuivVotes v4 ($QUIV governance staking) | `0x152F334ff9B3181fA6e23ee33769FeC3651adEa4` | deployed 2026-12-04 |
 | QuiverGovernor v4 ($QUIV governance) | `0xb37d3952a0A2a1411693586dB0037D9D92A77e94` | deployed 2026-12-04 |
 | QuiverTimelock v4 ($QUIV governance) | `0x868Ca264e53e7C418A16d47db68a465f6fCde0bB` | deployed 2026-12-04 |
+| $QUIV token (relaunched on Virtuals 2026-12-09) | `0x6Ae7A79315590Cd3A51D39b917bDF9B2f36A64Aa` | [Virtuals](https://app.virtuals.io/virtuals/147487) |
 
 All v6 sources in this repository match the deployed bytecode
 byte-for-byte (Sourcify exact match, creation + runtime). Compiler:
